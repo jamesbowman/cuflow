@@ -90,6 +90,12 @@ class ShiftRegister(cu.Part):
     family = "U"
     footprint = "TSSOP-16_4.4x5mm_P0.65mm"
     mfr = "SN74LVC595APWR"
+    source = {"LCSC": "C52287685"}
+
+    def pnp_jlc(self):
+        # C52287685's supplier footprint has its pin rows north/south;
+        # our footprint has them west/east. Align both model and assembly.
+        return self.center.copy().right(90)
 
     def place(self, dc):
         # TI PW0016A land pattern: 1.5 x 0.45 pads, 5.8 row centers.
@@ -133,25 +139,44 @@ class Flash(cu.SOIC8b):
 
 
 class Resistor(cu.R0402):
+    def __init__(self, dc, val):
+        # UNI-ROYAL 0402, 1%, 62.5 mW; JLCPCB Basic parts.
+        lcsc = {"10k": "C25744", "470": "C25117", "1.5k": "C25867"}[val]
+        super().__init__(dc, val, source={"LCSC": lcsc})
+
     def label(self, dc):
         pass
 
 
 class Capacitor(cu.C0402):
+    def __init__(self, dc, val):
+        # Samsung CL05B104KO5NNNC: 100 nF, 16 V, X7R, 10%, Basic.
+        lcsc = {"100nF": "C1525"}[val]
+        super().__init__(dc, val, source={"LCSC": lcsc})
+
     def label(self, dc):
         pass
 
 
 class Indicator(cu.D0603):
     family = "D"
-    val = "Red LED"
+    mfr = "KT-0603YG"
+    source = {"LCSC": "C2289"}
+
+    def pnp_jlc(self):
+        # C2289 / LED0603-RD has cathode left at JLC zero degrees;
+        # this CuFlow footprint has cathode right at zero degrees.
+        return self.center.copy().right(180)
 
     def label(self, dc):
         pass
 
     def place(self, dc):
         super().place(dc)
-        # Pad 1 is anode; pad 2 is cathode. Rotate the cathode bar
+        self.pads[0].setname("A")
+        self.pads[1].setname("K")
+        # Internal pad order is A, K (supplier pin numbers are 2, 1).
+        # Rotate the cathode bar
         # with the footprint (cathode is right at zero degrees).
         line = sg.LineString((dc.copy().goxy(1.65, -0.5).xy,
                               dc.copy().goxy(1.65, 0.5).xy))

@@ -121,6 +121,21 @@
       ],
       "wrl": "C22464903.wrl"
     },
+    "C2289": {
+      "easyedaName": "LED0603-RD",
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "step": "C2289.step",
+      "translation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "wrl": "C2289.wrl"
+    },
     "C23210": {
       "easyedaName": "R0603",
       "rotation": [
@@ -165,6 +180,51 @@
         0.0
       ],
       "wrl": "C25100.wrl"
+    },
+    "C25117": {
+      "easyedaName": "R0402_L1.0-W0.5-H0.4",
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "step": "C25117.step",
+      "translation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "wrl": "C25117.wrl"
+    },
+    "C25744": {
+      "easyedaName": "R0402_L1.0-W0.5-H0.4",
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "step": "C25744.step",
+      "translation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "wrl": "C25744.wrl"
+    },
+    "C25867": {
+      "easyedaName": "R0402_L1.0-W0.5-H0.4",
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "step": "C25867.step",
+      "translation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "wrl": "C25867.wrl"
     },
     "C25905": {
       "easyedaName": "R0402_L1.0-W0.5-H0.4",
@@ -315,6 +375,21 @@
         0.0
       ],
       "wrl": "C52191420.wrl"
+    },
+    "C52287685": {
+      "easyedaName": "TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL-1",
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "step": "C52287685.step",
+      "translation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "wrl": "C52287685.wrl"
     },
     "C52923": {
       "easyedaName": "C0402_L1.0-W0.5-H0.5",

@@ -34,7 +34,9 @@ The two 5 V header pins are not connected to the fixture electronics.
 Supply the fixture only with 3.3 V logic and 3.3 V-compatible flash devices.
 
 U1: SN74LVC595APWR, TSSOP-16 (TI PW0016A).
+  LCSC/JLCPCB part: C52287685 (Extended).
   Center: (8.8, 26.0) mm, rotated 180 degrees with QB-QH facing east.
+  JLCPCB placement is 90 degrees to match C52287685's supplier orientation.
   C1 follows VCC to the southwest. R1 sits beside the CS header pin,
   with its signal pad facing the header and its supply via to the east.
   14 SER   <- A
@@ -84,7 +86,12 @@ Flash pinout: 1 /CS, 2 MISO/IO1, 3 /WP/IO2, 4 GND,
 Confirm the selected flash is pin-compatible and 3.3 V before population.
 
 Each CS has a 470 ohm pull-up to 3.3 V. Each indicator branch is:
-  3.3 V -> 1.5 kohm -> red LED anode -> LED cathode -> CSn.
+  3.3 V -> 1.5 kohm -> yellow-green LED anode -> LED cathode -> CSn.
+D1-D8 use Hubei KENTO KT-0603YG, LCSC/JLCPCB C2289 (Extended), 0603.
+Supplier footprint LED0603-RD has pin 1 = K at left, pin 2 = A at right
+at zero degrees. The CuFlow internal pad order is A, K. JLCPCB placement
+adds 180 degrees to the CuFlow orientation, giving all eight LEDs a
+0-degree assembly rotation with cathode west, toward their CS pull-ups.
 D1..D8 correspond to labels 0, 2, 4, 6, 1, 3, 5, 7 respectively.
 The silk bar marks each LED cathode.
 Each LED and its series resistor sit north of that flash's CS pull-up and
@@ -92,14 +99,27 @@ decoupling capacitor, grouping the chip-select connections locally.
 Each pair is rotated 180 degrees: LED west with its cathode toward the CS
 pull-up, and series resistor east with its supply pad facing east.
 The selected output sinks about 7 mA through its pull-up plus approximately
-0.9 mA through a red LED with 2 V forward voltage. Brightness depends on LED.
+0.8 mA through a yellow-green LED assuming 2.1 V forward voltage and an
+ideal low output. Actual current and brightness depend on LED and output drop.
 The LED follows the active-low transaction interval, not flash busy time;
 very short transactions may not produce a visibly bright indication.
 
 C1: 100 nF adjacent to U1 VCC. C2 has been removed.
-C3..C10: 100 nF, one per flash. Use ceramic capacitors rated at least 6.3 V;
-capacitor designators are omitted from silkscreen. Inner layer 2 is GND;
-inner layer 3 is 3.3 V.
+C3..C10: 100 nF, one per flash. Capacitor designators are omitted from
+silkscreen. Inner layer 2 is GND; inner layer 3 is 3.3 V.
+
+Selected passive parts (JLCPCB Basic, 0402 / 1.0 x 0.5 mm):
+  C1, C3-C10: C1525, Samsung CL05B104KO5NNNC, 100 nF, 16 V, X7R, 10%.
+  R1-R5: C25744, UNI-ROYAL 0402WGF1002TCE, 10 kohm.
+  R6/R8/R10/R12/R14/R16/R18/R20: C25117, 0402WGF4700TCE, 470 ohm.
+  R7/R9/R11/R13/R15/R17/R19/R21: C25867, 0402WGF1501TCE, 1.5 kohm.
+  All resistors are UNI-ROYAL, 1%, 62.5 mW, 50 V.
+  Catalog references checked 2026-11-14:
+    https://jlcpcb.com/partdetail/C1525
+    https://jlcpcb.com/partdetail/C25744
+    https://jlcpcb.com/partdetail/0402WGF4700TCE/C25117
+    https://jlcpcb.com/partdetail/0402WGF1501TCE/C25867
+
 IO2 and IO3 connect to every flash and J2, with one 10 kohm pull-up each.
 They remain available for QSPI; no hard ties to a supply are present.
 There are no dedicated test points. Bus and control signals are accessible
@@ -136,6 +156,11 @@ VALIDATION AND USE
 Generate: python flash8.py
 Interactive 3D preview: flash8.html (regenerated with the board).
 Components without selected supplier models appear as unpopulated footprints.
+The preview includes U1, all 21 resistors, nine capacitors and eight LEDs.
+Flash positions and headers remain unpopulated until parts are selected.
+To fetch newly selected models: python fetch_bom_models.py flash8-bom.csv
+Then convert meshes: npm --prefix webviewer run convert:models
+Regenerate flash8.html with python flash8.py after converting models.
 Check generated copper: python -m tools.check_flash8
 Control tests: python -m unittest discover -s tests -p test_flash8_control.py
 Use the Python interpreter specified in AGENTS.md for these commands.
@@ -148,7 +173,8 @@ and CS edges at the farthest flash before increasing speed. Eight input loads,
 branches and probe leads limit usable speed; no maximum QSPI rate is claimed.
 Check the Quattro 3.3 V supply budget for the actual population and operating
 mode. Use one bus master at a time if attaching another host for EVE testing.
-Generic flash, passive and LED BOM entries require exact procurement choices.
+The shift register, resistors, capacitors and LEDs have supplier selections.
+The flash and header BOM entries still require exact procurement choices.
 The board has not been released for manufacture: package/polarity, assembly,
 mask/paste and manual CAM review remain necessary before ordering.
 

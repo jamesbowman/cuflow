@@ -1,1 +1,7 @@
 lcsc,kind,bom_comment,manufacturer_part_number,bom_footprint,manufacturer_footprint,jlcpcb_class
+C52287685,part,SN74LVC595APWR,SN74LVC595APWR,TSSOP-16_4.4x5mm_P0.65mm,TSSOP-16 (TI PW0016A),Extended
+C1525,discrete,100nF,CL05B104KO5NNNC,0402,0402 (1.0x0.5mm),Basic
+C25744,discrete,10k,0402WGF1002TCE,0402,0402 (1.0x0.5mm),Basic
+C25117,discrete,470,0402WGF4700TCE,0402,0402 (1.0x0.5mm),Basic
+C25867,discrete,1.5k,0402WGF1501TCE,0402,0402 (1.0x0.5mm),Basic
+C2289,part,KT-0603YG,KT-0603YG,0603,LED0603-RD (1.6x0.8mm),Extended

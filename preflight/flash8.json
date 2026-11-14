@@ -62,7 +62,7 @@
   },
   "manual_checks": [
     "Confirm the single 49 x 49 mm rounded outline and 111 vias / 14 plated header holes against the manufacturing files.",
-    "Compare U1 copper, paste, mask and 180-degree placement with TI PW0016A; confirm QA through QH bit labels and pin 1.",
+    "Compare U1 copper, paste and mask with TI PW0016A; confirm QA through QH bit labels, pin 1 and 90-degree JLCPCB placement (180 degrees in CuFlow).",
     "Verify exact 0603 LED polarity and 0402 resistor/capacitor packages once manufacturer parts are selected.",
     "Verify shared narrow/wide SOIC-8 flash lands and paste apertures against the selected parts, plus J1/J2 mating geometry; flashes are described as user-populated but currently remain in BOM/PNP.",
     "Inspect all copper, drill and plane clearances including exposed-pad-to-trace clearance, minimum annular rings, and corner clearances.",
