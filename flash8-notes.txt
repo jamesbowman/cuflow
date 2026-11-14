@@ -12,8 +12,8 @@ trunk center. The eight U1 outputs connect to their numbered flash CS groups
 on GTL, with no crossings or added vias. QE selects U4 (label 4) and QF
 selects U8 (label 5). QG selects U5 (label 6) and QH selects U9 (label 7).
 A, B and host CS connect from J2 on GBL to three vias near U1. Short top
-hex branches join SER, both clock pins, and OE/R1 respectively. R2 and R3
-connect to their plated header pads on top. All use pad-area endpoints.
+hex branches join SER, both clock pins, and OE respectively. R1, R2 and R3
+connect to their CS, A and B header pads on top. All use pad-area endpoints.
 The five shared trunks extend south on GBL to ten new hex-center vias.
 Top-layer hex routes join both columns to J2, including R4/R5 for IO2/IO3.
 Existing routes and component placements are preserved. The unused 5 V
@@ -35,8 +35,8 @@ Supply the fixture only with 3.3 V logic and 3.3 V-compatible flash devices.
 
 U1: SN74LVC595APWR, TSSOP-16 (TI PW0016A).
   Center: (8.8, 26.0) mm, rotated 180 degrees with QB-QH facing east.
-  C1 follows VCC to the southwest; R1 sits west of OE with its signal
-  pad facing the IC. Their power connections follow the new placement.
+  C1 follows VCC to the southwest. R1 sits beside the CS header pin,
+  with its signal pad facing the header and its supply via to the east.
   14 SER   <- A
   11 SRCLK <- B
   12 RCLK  <- B (same net as SRCLK)
@@ -45,7 +45,7 @@ U1: SN74LVC595APWR, TSSOP-16 (TI PW0016A).
    8 GND -> ground
    9 QH' -> unconnected
   A has a 10 kohm pull-up; B has a 10 kohm pull-down.
-  R1 sits adjacent to U1's OE pin, with its signal pad facing U1.
+  R1 sits adjacent to J2's CS pin, matching R2's header-side placement.
   R2-R5 sit beside the J2 pins for A, B, IO2 and IO3 respectively.
 
 LABEL / FLASH / OUTPUT / U1 PIN
@@ -134,6 +134,8 @@ QE handling and EVE-specific compatibility checks remain device-specific.
 
 VALIDATION AND USE
 Generate: python flash8.py
+Interactive 3D preview: flash8.html (regenerated with the board).
+Components without selected supplier models appear as unpopulated footprints.
 Check generated copper: python -m tools.check_flash8
 Control tests: python -m unittest discover -s tests -p test_flash8_control.py
 Use the Python interpreter specified in AGENTS.md for these commands.

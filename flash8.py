@@ -14,6 +14,7 @@ from PIL import Image
 import cuflow as cu
 import dip
 import hex
+import htmlout
 import svg_loader
 import shapely.geometry as sg
 import shapely.affinity as sa
@@ -271,9 +272,10 @@ def connect_host_controls(brd, shift, header):
             brd.keepouts = keepouts
 
     route(shift.s("SER"), brd.control_vias["A"])
-    route(shift.s("OE"), parts["R1"].pads[1], brd.control_vias["OE"])
+    route(shift.s("OE"), brd.control_vias["OE"])
     route(shift.s("SRCLK"), shift.s("RCLK"), brd.control_vias["B"])
-    # The plated header pads provide the layer transition for R2 and R3.
+    # The plated header pads provide the layer transition for R1-R3.
+    route(header.s("CS"), parts["R1"].pads[1])
     route(header.s("A"), parts["R2"].pads[1])
     route(header.s("B"), parts["R3"].pads[1])
     for name, pin in (("A", "A"), ("OE", "CS"), ("B", "B")):
@@ -432,13 +434,9 @@ def make_board():
     # Defined, disabled startup state even when the host is disconnected.
     for name, rail in (("OE", "VCC"), ("A", "VCC"), ("B", "GND"),
                        ("IO2", "VCC"), ("IO3", "VCC")):
-        if name == "OE":
-            # R1's signal pad faces U1 OE; its supply via faces west.
-            oe_pin = shift.s("OE")
-            xy, direction = (oe_pin.xy[0] - 2.3, oe_pin.xy[1]), 0
-        else:
-            # R2-R5 sit beside their J2 pins, with signal pads facing west.
-            xy, direction = (5.0, spi_header.s(name).xy[1]), 180
+        # R1-R5 sit beside their J2 pins, with signal pads facing west.
+        pin = "CS" if name == "OE" else name
+        xy, direction = (5.0, spi_header.s(pin).xy[1]), 180
         resistor = Resistor(brd.DC(xy).right(direction), "10k")
         bind(brd, rail, resistor.pads[0])
         bind(brd, name, resistor.pads[1])
@@ -521,9 +519,10 @@ def make_board():
 
 def flash8():
     brd = make_board()
-    brd.save("flash8")
-    brd.save_netlist("flash8", [
+    generated_records = brd.save("flash8")
+    generated_records["netlist"] = brd.save_netlist("flash8", [
         pads for pads in brd.fixture_nets.values() if len(pads) > 1])
+    htmlout.write(brd, "flash8.html", generated_records)
     brd.postscript("flash8.ps")
     print("Saved")
     return brd
